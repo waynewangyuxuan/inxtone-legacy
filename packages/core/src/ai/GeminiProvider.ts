@@ -1,5 +1,6 @@
 /**
- * GeminiProvider - Wraps @google/genai SDK for Gemini 2.5 Pro
+ * GeminiProvider - Wraps @google/genai SDK for the Gemini API
+ * (default model: gemini-3.5-flash, overridable per call)
  *
  * Handles:
  * - Streaming generation via generateContentStream()
@@ -7,7 +8,7 @@
  * - Error mapping to AIStreamChunk error format
  * - Token estimation via tokenCounter
  *
- * MVP: Single provider (Gemini 2.5 Pro), no fallback chain.
+ * MVP: Single provider (Gemini), no fallback chain.
  * Provider abstraction preserved in IAIService interface for M4+ expansion.
  *
  * @see spec/Modules/03_ai_service.md §2.3 Gemini Provider 调用
@@ -26,7 +27,7 @@ export interface GeminiProviderOptions {
 }
 
 const DEFAULT_OPTIONS: Required<GeminiProviderOptions> = {
-  model: 'gemini-3-flash-preview',
+  model: 'gemini-3.5-flash',
   temperature: 0.7,
   maxOutputTokens: 4000,
   retryCount: 3,
@@ -188,7 +189,7 @@ export class GeminiProvider {
     try {
       const client = new GoogleGenAI({ apiKey });
       await client.models.generateContent({
-        model: 'gemini-2.0-flash',
+        model: 'gemini-3.5-flash',
         contents: 'Hi',
         config: { maxOutputTokens: 5 },
       });

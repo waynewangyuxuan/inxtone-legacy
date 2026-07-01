@@ -136,7 +136,7 @@ describe('initProject', () => {
 
       // Check AI config defaults
       expect(content).toContain('provider: gemini');
-      expect(content).toContain('model: gemini-2.0-flash');
+      expect(content).toContain('model: gemini-3.5-flash');
       expect(content).toContain('maxContextTokens: 100000');
     });
 

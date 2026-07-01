@@ -84,14 +84,14 @@ describe('GeminiProvider', () => {
       mockGenerateContentStream.mockResolvedValue(mockAsyncGen(['ok']));
 
       const provider = new GeminiProvider('test-key', {
-        model: 'gemini-2.5-pro',
+        model: 'gemini-3-pro',
         temperature: 0.5,
         maxOutputTokens: 2000,
       });
       await collectChunks(provider.stream('prompt', { temperature: 0.3, maxTokens: 1000 }));
 
       expect(mockGenerateContentStream).toHaveBeenCalledWith({
-        model: 'gemini-2.5-pro',
+        model: 'gemini-3-pro',
         contents: 'prompt',
         config: {
           temperature: 0.3,
@@ -105,11 +105,11 @@ describe('GeminiProvider', () => {
 
       const provider = new GeminiProvider('test-key');
       await collectChunks(
-        provider.stream('prompt', { model: 'gemini-2.5-flash', temperature: 0.9 })
+        provider.stream('prompt', { model: 'gemini-3.5-flash-lite', temperature: 0.9 })
       );
 
       expect(mockGenerateContentStream).toHaveBeenCalledWith(
-        expect.objectContaining({ model: 'gemini-2.5-flash' })
+        expect.objectContaining({ model: 'gemini-3.5-flash-lite' })
       );
     });
 
