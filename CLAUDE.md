@@ -88,7 +88,7 @@ Quick links:
 | **TUI** | Ink (React for CLI) |
 | **Web** | React 18 + Vite |
 | **Server** | Fastify |
-| **Database** | SQLite (better-sqlite3) + sqlite-vss |
+| **Database** | SQLite (better-sqlite3) + FTS5 full-text search (vector search planned via sqlite-vec) |
 | **Testing** | Vitest |
 
 ## Development Workflow

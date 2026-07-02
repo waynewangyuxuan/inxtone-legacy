@@ -25,7 +25,7 @@ project:
 
 ai:
   provider: gemini
-  model: gemini-2.0-flash
+  model: gemini-3.5-flash
   maxContextTokens: 100000
 
 export:
