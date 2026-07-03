@@ -130,12 +130,18 @@ export async function apiPatch<T, B = unknown>(path: string, body: B): Promise<T
 /**
  * PUT request
  */
-export async function apiPut<T, B = unknown>(path: string, body: B): Promise<T> {
-  const res = await fetch(`/api${path}`, {
+export async function apiPut<T, B = unknown>(
+  path: string,
+  body: B,
+  signal?: AbortSignal
+): Promise<T> {
+  const init: RequestInit = {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify(body),
-  });
+  };
+  if (signal) init.signal = signal;
+  const res = await fetch(`/api${path}`, init);
   if (!res.ok) {
     const text = await res.text();
     try {

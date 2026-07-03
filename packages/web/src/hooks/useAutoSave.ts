@@ -75,7 +75,8 @@ export function useAutoSave(chapterId: number | null, contentRef: React.MutableR
 
       apiPut<Chapter, { content: string; createVersion: boolean }>(
         `/chapters/${capturedId}/content`,
-        { content, createVersion: false }
+        { content, createVersion: false },
+        controller.signal
       )
         .then(() => {
           if (controller.signal.aborted) return;
