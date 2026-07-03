@@ -17,10 +17,9 @@
   },
   "dependencies": {
     "@inxtone/core": "workspace:*",
-    "fastify": "^4.28.0",
-    "@fastify/cors": "^9.0.0",
-    "@fastify/static": "^7.0.0",
-    "@fastify/websocket": "^10.0.0",
+    "fastify": "^5.0.0",
+    "@fastify/cors": "^11.0.0",
+    "@fastify/static": "^9.0.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
